@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "MakeChatGoUnder",
+  "version": "1.0",
+  "description": "將 YouTube 直播聊天室移動到影片下方，並最大化影片寬度。",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "permissions": []
+}

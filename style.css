@@ -1,0 +1,129 @@
+/* ==========================================================================
+   1. 關鍵修正：移除右側佔位空間 (針對劇院模式)
+   ========================================================================== */
+/* 
+   隱藏你發現的那個佔位容器 
+   以及 #panels (舊版或部分介面使用的容器)
+   這是讓影片能自動變寬的關鍵
+*/
+#panels-full-bleed-container,
+#panels {
+    display: none !important;
+    width: 0 !important;
+}
+
+/* 隱藏原本的右側側邊欄 (推薦影片區) */
+#secondary {
+    display: none !important;
+}
+
+/* ==========================================================================
+   2. 撥放器強制滿版設定
+   ========================================================================== */
+
+/* --- 劇院模式 (Theater Mode) --- */
+/* 強制撥放器容器寬度 100% 並消除偏移 */
+ytd-watch-flexy[theater] #player-theater-container {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+}
+
+/* 強制影片核心元素滿寬 */
+ytd-watch-flexy[theater] .html5-video-player,
+ytd-watch-flexy[theater] .html5-video-container,
+ytd-watch-flexy[theater] video {
+    width: 100% !important;
+    left: 0 !important;
+}
+
+/* 確保外層欄位沒有被限制寬度 */
+ytd-watch-flexy[theater] #columns {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+/* --- 預設模式 (Default View) --- */
+/* 讓主欄位在預設模式下也盡量滿版 */
+ytd-watch-flexy[flexy] #primary.ytd-watch-flexy {
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin-right: 0 !important;
+    flex: 100% !important;
+    padding: 0 !important;
+}
+
+/* ==========================================================================
+   3. 聊天室容器 (我們自己搬移過去的位置)
+   ========================================================================== */
+#chat-container.moved-chat-container {
+    width: 100% !important;
+    height: 500px !important;
+    /* 高度可依喜好調整 */
+
+    /* 這裡保留 70px 確保不遮擋底下的標題欄位 */
+    /* margin-bottom: 70px !important;  */
+    /* margin-top: 10px !important; */
+
+    display: block !important;
+    position: relative !important;
+    background-color: #0f0f0f;
+    /* 與深色主題一致的背景 */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 10;
+}
+
+/* ==========================================================================
+   4. 聊天室本體 (重置定位)
+   ========================================================================== */
+/* 
+   強制覆蓋 YouTube 對 #chat 的絕對定位 
+   確保它乖乖待在我們設定的容器內，不會飛回右邊
+*/
+ytd-watch-flexy #chat,
+ytd-watch-flexy[theater] #chat,
+#chat.moved-chat-container {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    z-index: 1 !important;
+}
+
+#chat iframe {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ==========================================================================
+   5. 雜項清理
+   ========================================================================== */
+/* 隱藏所有浮動干擾元素 (右下角按鈕、廣告欄等) */
+#chat-teaser,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+#show-hide-button,
+.ytd-popup-container {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* 修正標題欄位排版 */
+#below {
+    display: block !important;
+    position: relative !important;
+    clear: both !important;
+}
+
+ytd-watch-metadata {
+    display: block !important;
+}
